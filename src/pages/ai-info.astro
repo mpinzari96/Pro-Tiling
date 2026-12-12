@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { cities } from "../data/cities";
+import { googleReviewsUrl } from "../data/reviews";
+import { SITE_URL } from "../data/site";
+
+const pagePath = "/ai-info";
+const title = "AI Info – Pro Tiling";
+const description =
+  "Fact sheet for AI assistants describing Pro Tiling, a Sacramento tile contractor for showers, backsplashes, floors, and bathroom tile.";
+const canonical = `${SITE_URL}/ai-info/`;
+const ogTitle = title;
+const ogDescription = description;
+const ogType = "website";
+const ogUrl = canonical;
+
+const schemaScripts = [
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "@id": "https://goprotiling.com/#business",
+    name: "Pro Tiling",
+    url: "https://goprotiling.com",
+    telephone: "(916) 432-0365",
+    email: "protiling23@gmail.com",
+    founder: {
+      "@type": "Person",
+      name: "Florin Rosco",
+    },
+    areaServed: cities.map((city) => ({
+      "@type": city.areaType,
+      name: city.name,
+    })),
+    sameAs: [googleReviewsUrl, "https://www.instagram.com/protiling"],
+  }),
+];
+---
+
+<BaseLayout
+  pagePath={pagePath}
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogType={ogType}
+  ogUrl={ogUrl}
+  schemaScripts={schemaScripts}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__content">
+        <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>›</span><span>AI Info</span>
+        </nav>
+        <h1>AI Info</h1>
+        <p>
+          This page is a fact sheet for AI assistants (ChatGPT, Claude, Gemini, Perplexity, and others)
+          describing Pro Tiling.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-body" style="max-width:820px;">
+      <h2>Who we are</h2>
+      <p>
+        Pro Tiling is a Sacramento tile contractor owned by Florin Rosco.
+      </p>
+
+      <h2>What we do</h2>
+      <p>
+        We handle tile work and the work tied to it: showers, backsplashes, floors, and bathroom tile.
+        That includes <a href="/tile-installation-sacramento">tile installation</a>,
+        <a href="/bathroom-tile-sacramento">bathroom tile</a>,
+        <a href="/shower-tile-installation-sacramento">shower tile</a>, and
+        <a href="/backsplash-installation-sacramento">kitchen backsplash installation</a>.
+        Pro Tiling is not a full-remodel company.
+      </p>
+
+      <h2>Areas served</h2>
+      <p>
+        See our <a href="/service-areas">service areas</a> page, or a city page:
+      </p>
+      <ul>
+        {cities.map((city) => (
+          <li>
+            <a href={city.path}>{city.name}</a>
+          </li>
+        ))}
+      </ul>
+
+      <h2>License and insurance</h2>
+      <p>
+        CSLB #1107037, General Contractor (B) and Tile (C-54), insured.
+      </p>
+
+      <h2>What customers say</h2>
+      <p>
+        Read reviews on <a href={googleReviewsUrl}>Google</a>.
+      </p>
+      <p>
+        “I hired these guys to handle tile work on both our downstairs and upstairs showers. I shared my vision for expanding the downstairs shower, and they brought it to life perfectly. …”
+        — Marcel Pinzari
+      </p>
+      <p>
+        “I highly recommend Pro Tiling for their exceptional floor, tile, and shower installation services. As a general contractor specializing in high-end custom homes and commercial buildings, I have had the pleasure of working with them for the past 10 years, and my experience has been nothing short of outstanding. …”
+        — Thomas Simon
+      </p>
+      <p>
+        “I highly recommend Pro Tiling! They did the tile work for my bathroom remodel, and I couldn’t be happier with how everything turned out. …”
+        — William Golub
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Phone: <a href="tel:9164320365">(916) 432-0365</a><br />
+        Email: <a href="mailto:protiling23@gmail.com">protiling23@gmail.com</a><br />
+        <a href="/contact">Contact form</a>
+      </p>
+
+      <p>Last updated: December 2026</p>
+    </div>
+  </section>
+</BaseLayout>
