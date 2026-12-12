@@ -76,6 +76,7 @@
             function sync(clearValue) {
               var show = !!aiOptions[select.value];
               wrap.hidden = !show;
+              wrap.style.display = show ? "" : "none";
               if (!show && clearValue) input.value = "";
             }
             sync(false);
@@ -86,6 +87,7 @@
             if (form) {
               form.addEventListener("reset", function () {
                 wrap.hidden = true;
+                wrap.style.display = "none";
               });
             }
           })();
