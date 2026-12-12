@@ -46,7 +46,50 @@
             <label for="message">Project Details</label>
             <textarea id="message" name="message" placeholder="Tell us about your project — room size, tile style, timeline, anything helpful..." rows="4"></textarea>
           </div>
+          <div class="form-group form-group--full">
+            <label for="heard-about">How did you hear about us? (optional)</label>
+            <select id="heard-about" name="heard_about">
+              <option value=""></option>
+              <option>Google search</option>
+              <option>Google Maps</option>
+              <option>ChatGPT</option>
+              <option>Claude</option>
+              <option>Gemini</option>
+              <option>Perplexity</option>
+              <option>Referral</option>
+              <option>Houzz/Yelp</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group form-group--full" id="ai-question-wrap">
+            <label for="ai-question">What did you ask it? (optional)</label>
+            <input type="text" id="ai-question" name="ai_question" maxlength="300" />
+          </div>
         </div>
+        <script is:inline>
+          (function () {
+            var select = document.getElementById("heard-about");
+            var wrap = document.getElementById("ai-question-wrap");
+            var input = document.getElementById("ai-question");
+            if (!select || !wrap || !input) return;
+            var aiOptions = { ChatGPT: true, Claude: true, Gemini: true, Perplexity: true };
+            function sync(clearValue) {
+              var show = !!aiOptions[select.value];
+              wrap.hidden = !show;
+              if (!show && clearValue) input.value = "";
+            }
+            sync(false);
+            select.addEventListener("change", function () {
+              sync(true);
+            });
+            var form = select.closest("form");
+            if (form) {
+              form.addEventListener("reset", function () {
+                wrap.hidden = true;
+              });
+            }
+          })();
+        </script>
         <div class="form-submit">
           <button type="submit" class="btn btn--primary">Send My Request</button>
         </div>
