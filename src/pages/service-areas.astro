@@ -86,18 +86,19 @@ const serviceLinks = [
           Select your city for local details, nearby areas, and how we approach tile projects there.
         </p>
       </div>
-      <div class="areas-grid" role="list" style="margin-top:40px;">
+      <ul class="areas-grid" style="margin-top:40px;">
         {cities.map((city) => (
-          <a
-            href={city.path}
-            class="area-chip"
-            role="listitem"
-            style="background:var(--off-white);border-color:var(--light-gray);color:var(--charcoal);text-decoration:none;"
-          >
-            {city.name}
-          </a>
+          <li>
+            <a
+              href={city.path}
+              class="area-chip"
+              style="background:var(--off-white);border-color:var(--light-gray);color:var(--charcoal);text-decoration:none;"
+            >
+              {city.name}
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 

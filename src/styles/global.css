@@ -763,6 +763,18 @@ p { font-size: 1rem; color: var(--mid-gray); line-height: 1.75; }
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-top: 40px;
+  list-style: none;
+  padding: 0;
+}
+.areas-grid > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.areas-grid > li > .area-chip {
+  height: 100%;
+  box-sizing: border-box;
 }
 .area-chip {
   background: rgba(255,255,255,0.08);
